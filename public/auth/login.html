@@ -4,27 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Log in</title>
+    <link rel="stylesheet" href="auth.css">
     <script defer src="../app.js"></script>
-    <script defer src="auth.js"></script>
+    <script defer src="login.js"></script>
 </head>
 <body>
-    <div class="box">
-        <h2>Log in</h2>
-        <div id="alert-box" role="alert" aria-live="polite"></div>
+    <header>
+        <h1>Campus Marketplace</h1>
+        <nav id="nav"></nav>
+    </header>
+    <main>
+        <div id="error-banner" class="error-banner" role="alert"></div>
+        <div class="box">
+            <h2>Log in</h2>
+            <div id="alert-box" role="alert" aria-live="polite"></div>
 
-        <form id="login-form" novalidate>
-            <div>
-                <label for="username">Username</label>
-                <input type="text" id="username" placeholder="Username" required>
-            </div>
-            <div>
-                <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Password" required>
-            </div>
-            <button type="submit" id="login-btn" disabled>Log in</button>
-        </form>
+            <form id="login-form" novalidate>
+                <div>
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" id="login-btn" disabled>Log in</button>
+            </form>
 
-        <p>Don't you have an account? <a href="register.html">Create new account</a></p>
-    </div>
+            <p>Don't you have an account? <a href="register.html">Create new account</a></p>
+        </div>
+    </main>
 </body>
 </html>
