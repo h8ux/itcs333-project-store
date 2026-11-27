@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+    <script defer src="../app.js"></script>
+    <script defer src="auth.js"></script>
+</head>
+<body>
+    <div class="box">
+        <h2>Log in</h2>
+        <div id="alert-box" role="alert" aria-live="polite"></div>
+
+        <form id="login-form" novalidate>
+            <div>
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Username" required>
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <button type="submit" id="login-btn" disabled>Log in</button>
+        </form>
+
+        <p>Don't you have an account? <a href="register.html">Create new account</a></p>
+    </div>
+</body>
+</html>
