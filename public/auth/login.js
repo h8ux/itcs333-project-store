@@ -31,9 +31,15 @@ document.addEventListener("DOMContentLoaded", () => {
     loginForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         showMessage("", "");
+        if (typeof hideBanner === "function") hideBanner();
 
         const username = usernameInput.value.trim();
         const password = passwordInput.value;
+
+        if (!username || !password) {
+            showMessage("Please enter both username and password.", "error");
+            return;
+        }
 
         // Disable the button while the request is in flight to prevent duplicate submits
         if (loginBtn) loginBtn.disabled = true;
@@ -41,9 +47,17 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             const res = await apiFetch("/api/auth/login", {
                 method: "POST",
-                headers: {"Content-Type": "application/json",},
+                headers: {
+                    "Content-Type": "application/json",
+                },
                 body: JSON.stringify({ username, password }),
             });
+
+            // apiFetch returns null on 503 or network failure after showing the shared banner
+            if (!res) {
+                showMessage("Authentication service is currently unavailable.", "error");
+                return;
+            }
 
             // Parse JSON response safely; fall back to an empty object if invalid JSON is returned
             const data = await res.json().catch(() => ({}));
