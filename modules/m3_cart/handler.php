@@ -91,7 +91,7 @@ if ($method === 'POST' && $rest === '') {
         $stmt->execute([$final_qty, $existing['id']]);
         $item_id = (int)$existing['id'];
     } else {
-        // إضافة جديد (باستخدام الدالة بالشكل الصحيح اللي يطلبه الدكتور)
+        // إضافة جديد 
         $item_id = db_insert_and_get_id(
             db(), 
             'cart_items', 
