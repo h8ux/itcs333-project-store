@@ -6,6 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const usernameInput = document.getElementById("username");
     const passwordInput = document.getElementById("password");
 
+    const togglePassword = document.getElementById("toggle-password");
+    if (togglePassword && passwordInput) {
+        togglePassword.addEventListener("change", () => {
+      passwordInput.type = togglePassword.checked ? "text" : "password";
+     });
+    }
+
     // Display or clear alert messages and mark whether the message is an error or success
     function showMessage(text, type = "error") {
         if (!alertBox) return;
@@ -19,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Enable the submit button only when both fields have non-empty values
     function updateSubmitState() {
         if (!loginBtn) return;
-        const hasValues = usernameInput.value.trim().length > 0 && passwordInput.value.length > 0;
+        const hasValues = usernameInput.value.trim().length > 0 && passwordInput.value.length > 8;
         loginBtn.disabled = !hasValues;
     }
 
@@ -36,10 +43,20 @@ document.addEventListener("DOMContentLoaded", () => {
         const username = usernameInput.value.trim();
         const password = passwordInput.value;
 
-        if (!username || !password) {
-            showMessage("Please enter both username and password.", "error");
-            return;
-        }
+    if (!username || !password) {
+        showMessage("Please enter both username and password.", "error");
+        return;
+    }
+
+    if (username.length < 4) {
+        showMessage("Username must be at least 4 characters.", "error");
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage("Password must be at least 8 characters.", "error");
+        return;
+    }
 
         // Disable the button while the request is in flight to prevent duplicate submits
         if (loginBtn) loginBtn.disabled = true;
