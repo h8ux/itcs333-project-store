@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Enable the submit button only when both fields have non-empty values
     function updateSubmitState() {
         if (!loginBtn) return;
-        const hasValues = usernameInput.value.trim().length > 0 && passwordInput.value.length > 8;
+        const hasValues = usernameInput.value.trim().length > 0 && passwordInput.value.length > 7;
         loginBtn.disabled = !hasValues;
     }
 
