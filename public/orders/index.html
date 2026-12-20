@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Campus Marketplace</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 25px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #1a4f8a;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .primary {
+            background: #1a4f8a;
+            color: white;
+        }
+
+        .secondary {
+            background: #e2e8f0;
+            color: #222;
+        }
+
+        .order-card {
+            background: white;
+            padding: 18px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .order-card h3 {
+            margin-top: 0;
+            color: #1a4f8a;
+        }
+
+        .order-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #message {
+            display: block;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 5px;
+            background: #e8f1ff;
+            color: #174477;
+        }
+#order-details {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    padding: 20px;
+    margin-top: 20px;
+}
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 7px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #f2f5f9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>My Orders</h1>
+
+        <div>
+            <button class="secondary"
+                    onclick="window.location.href='/cart/index.html'">
+                Shopping Cart
+            </button>
+
+            <button class="primary" onclick="checkout()">
+                Checkout
+            </button>
+        </div>
+    </header>
+
+    <div id="message" role="alert"></div>
+
+    <h2>Order History</h2>
+
+    <div id="orders-list">
+        <p>Loading orders...</p>
+    </div>
+
+<section id="order-details" hidden>
+        <h2>Order Details</h2>
+        <div id="details-content"></div>
+
+        <button class="secondary" onclick="closeDetails()">
+            Close
+        </button>
+    </section>
+
+</div>
+
+<script src="orders.js"></script>
+
+</body>
+</html>
