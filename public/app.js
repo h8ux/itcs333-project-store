@@ -50,3 +50,38 @@ function escapeHtml(s) {
 }
 
 document.addEventListener('DOMContentLoaded', loadProducts);
+
+async function logoutUser() {
+  hideBanner();
+  const res = await apiFetch('/api/auth/logout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+  if (!res) return;
+
+  if (res.ok) {
+    window.location.href = 'auth/login.html';
+  }
+}
+
+async function renderAuthNav() {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+
+  const isAuthSubfolder = window.location.pathname.includes('/auth/');
+  const prefix = isAuthSubfolder ? '../' : '';
+
+  const res = await apiFetch('/api/auth/me');
+  if (!res) return;
+
+  if (res.ok) {
+    const me = await res.json().catch(() => ({}));
+    nav.innerHTML = `
+      <a href="${prefix}index.html">Home</a>
+      <span id="current-user">${escapeHtml(me.username || 'Account')}</span>
+      <button type="button" id="logout-btn">Log out</button>
+    `;
+    document.getElementById('logout-btn')?.addEventListener('click', logoutUser);
+  }
+}

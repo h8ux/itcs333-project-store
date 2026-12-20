@@ -10,9 +10,12 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$method = strtoupper(http_method());
+$method = strtoupper((string)http_method());
 $rest = trim((string)($GLOBALS['__route']['rest'] ?? ''), '/');
 $input = json_body();
+if (!is_array($input)) {
+    $input = [];
+}
 
 function m1_auth_db(): PDO
 {
@@ -32,7 +35,9 @@ function m1_auth_db(): PDO
 if ($method === 'POST' && $rest === 'register') {
     $username = trim((string)($input['username'] ?? ''));
     $password = (string)($input['password'] ?? '');
-    $isAdmin = array_key_exists('is_admin', $input) ? (int)$input['is_admin'] : 0;
+
+    // Prevent privilege escalation via public registration; default to 0.
+    $isAdmin = 0;
 
     $fields = [];
     if ($username === '') {
@@ -55,21 +60,15 @@ if ($method === 'POST' && $rest === 'register') {
 
     $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-    if (function_exists('db_insert_and_get_id')) {
-        $newId = db_insert_and_get_id($pdo, 'users', [
-            'username' => $username,
-            'password_hash' => $passwordHash,
-            'is_admin' => $isAdmin,
-        ]);
-    } else {
-        $insertStmt = $pdo->prepare( 'INSERT INTO users (username, password_hash, is_admin) VALUES (:username, :password_hash, :is_admin)');
-        $insertStmt->execute([
-            ':username' => $username,
-            ':password_hash' => $passwordHash,
-            ':is_admin' => $isAdmin,
-        ]);
-        $newId = (int)$pdo->lastInsertId();
-    }
+    $insertStmt = $pdo->prepare(
+        'INSERT INTO users (username, password_hash, is_admin) VALUES (:username, :password_hash, :is_admin)'
+    );
+    $insertStmt->execute([
+        ':username' => $username,
+        ':password_hash' => $passwordHash,
+        ':is_admin' => $isAdmin,
+    ]);
+    $newId = (int)$pdo->lastInsertId();
 
     send_json(201, [
         'id' => $newId,

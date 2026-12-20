@@ -8,13 +8,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const confirmPasswordInput = document.getElementById("confirm-password");
 
   const toggleRegPassword = document.getElementById("toggle-reg-password");
-if (toggleRegPassword && passwordInput && confirmPasswordInput) {
-  toggleRegPassword.addEventListener("change", () => {
-    const nextType = toggleRegPassword.checked ? "text" : "password";
-    passwordInput.type = nextType;
-    confirmPasswordInput.type = nextType;
-  });
-}
+  if (toggleRegPassword && passwordInput && confirmPasswordInput) {
+    toggleRegPassword.addEventListener("change", () => {
+      const nextType = toggleRegPassword.checked ? "text" : "password";
+      passwordInput.type = nextType;
+      confirmPasswordInput.type = nextType;
+    });
+  }
 
   function showMessage(text, type = "error") {
     if (!alertBox) return;
@@ -49,33 +49,28 @@ if (toggleRegPassword && passwordInput && confirmPasswordInput) {
     const password = passwordInput.value;
     const confirmPassword = confirmPasswordInput.value;
 
-    if (username === "" || password === "" || confirmPassword === "") {
+    if (!username || !password || !confirmPassword) {
       showMessage("Please fill in all fields.", "error");
       return;
     }
 
+    if (username.length < 3) {
+      showMessage("Username must be at least 3 characters.", "error");
+      return;
+    }
 
-  if (!username || !password) {
-    showMessage("Please enter both username and password.", "error");
-    return;
-  }
-
-  if (username.length < 4) {
-    showMessage("Username must be at least 4 characters.", "error");
-    return;
-  }
-
-  if (password.length < 8) {
-    showMessage("Password must be at least 8 characters.", "error");
-    return;
-  }
+    if (password.length < 8) {
+      showMessage("Password must be at least 8 characters.", "error");
+      return;
+    }
 
     if (password !== confirmPassword) {
       showMessage("Passwords do not match.", "error");
       return;
     }
 
-    if (registerBtn) registerBtn.disabled = true; // when the the button has a value the button is disabled auto
+    // Disable the button while the request is in flight to prevent duplicate submissions.
+    if (registerBtn) registerBtn.disabled = true;
 
     try {
       const res = await apiFetch("/api/auth/register", {
@@ -109,7 +104,7 @@ if (toggleRegPassword && passwordInput && confirmPasswordInput) {
           return;
         }
 
-        // Fallback to login page if automatic sign-in does not succeed
+        // Fallback to login page if automatic sign-in does not succeed.
         window.location.href = "login.html";
       } else if (res.status === 409 || data.error === "USERNAME_TAKEN") {
         showMessage("Username is already taken.", "error");

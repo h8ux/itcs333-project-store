@@ -2,14 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Account — Campus Marketplace</title>
   <link rel="stylesheet" href="auth.css">
+  <script defer src="../app.js"></script>
+  <script defer src="register.js"></script>
 </head>
 <body>
   <header>
     <h1>Campus Marketplace</h1>
-    <nav id="nav"></nav>
+    <nav id="nav">
+      <a href="../index.html">Home</a>
+      <a href="login.html">Log in</a>
+    </nav>
   </header>
   <main>
     <div id="error-banner" class="error-banner" role="alert"></div>
@@ -30,10 +35,10 @@
           <label for="confirm-password">Confirm Password</label>
           <input type="password" id="confirm-password" name="confirm_password" placeholder="Re-enter your password" required>
         </div>
-        <div>
-       <label>
-       <input type="checkbox" id="toggle-reg-password"> Show passwords
-       </label>
+        <div class="checkbox-row">
+          <label for="toggle-reg-password">
+            <input type="checkbox" id="toggle-reg-password"> Show passwords
+          </label>
         </div>
         <button type="submit" id="register-btn" disabled>Register</button>
       </form>
@@ -41,8 +46,5 @@
       <p>Already have an account? <a href="login.html">Log in</a></p>
     </section>
   </main>
-
-  <script src="../app.js"></script>
-  <script defer src="register.js"></script>
 </body>
 </html>
