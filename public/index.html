@@ -1,41 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Marketplace</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; }
-    header { padding: 16px 24px; border-bottom: 2px solid #1a4f8a; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    header h1 { margin: 0; font-size: 1.4rem; }
-    nav#nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    nav#nav a { text-decoration: none; color: #1a4f8a; font-weight: bold; }
-    nav#nav a:hover { text-decoration: underline; }
-    main { padding: 24px; }
-    .error-banner { background: #fdecea; color: #b71c1c; border: 1px solid #f5c6c0;
-      padding: 10px 14px; border-radius: 4px; margin: 12px 0; display: none; }
-    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { border: 1px solid #ccc; border-radius: 6px; padding: 12px; }
+    body {
+      background-color: #f8faff;
+    }
+
+    .brand {
+      color: #2878d0;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: #eaf3ff;
+      border-radius: 16px;
+      padding: 40px 25px;
+    }
+
+    .hero h2 {
+      color: #245b9b;
+      font-weight: 700;
+    }
+
+    #nav a {
+      color: #2878d0;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    #nav a:hover {
+      color: #f28c28;
+    }
+
+    #logout-btn {
+      background: #f28c28;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      padding: 7px 14px;
+    }
+
+    .product-card {
+      border: 1px solid #e5eaf2;
+      border-radius: 12px;
+      transition: transform .2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .error-banner {
+      display: none;
+      background: #fdecea;
+      color: #b71c1c;
+      padding: 12px;
+      border-radius: 8px;
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <h1>Campus Marketplace</h1>
-    <nav id="nav" aria-label="Primary navigation">
-      <a href="index.html">Home</a>
-      <a href="catalog/index.html">Catalog</a>
-      <a href="orders/index.html">Orders</a>
-      <a href="auth/login.html">Log in</a>
-      <a href="auth/register.html">Register</a>
-    </nav>
-  </header>
-  <main>
-    <div id="error-banner" class="error-banner" role="alert"></div>
-    <section id="app">
-      <h2>Products</h2>
-      <div id="product-list" class="products"></div>
+
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+      <a class="navbar-brand brand" href="/index.html">
+        Campus Marketplace
+      </a>
+
+      <div id="nav" class="d-flex flex-wrap align-items-center gap-3">
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+
+    <div id="error-banner" class="error-banner mb-3" role="alert"></div>
+
+    <section class="hero mb-5">
+      <h2>Welcome to Campus Marketplace!</h2>
+      <p class="text-secondary mb-3">
+        Find the products you need from your campus marketplace.
+      </p>
+      <a href="/catalog/index.html" class="btn btn-primary">
+        Explore Products
+      </a>
     </section>
+
+    <section id="app">
+      <h3 class="mb-4">Available Products</h3>
+      <div id="product-list" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      </div>
+    </section>
+
   </main>
+
+  <footer class="text-center text-secondary py-4">
+    <small>Campus Marketplace</small>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>

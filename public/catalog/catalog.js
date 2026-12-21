@@ -109,6 +109,7 @@ async function initListPage() {
   loadList();
 }
 
+
 async function initDetailPage() {
   const box = document.getElementById('product-detail');
   const raw = new URLSearchParams(location.search).get('id');
@@ -126,6 +127,7 @@ async function initDetailPage() {
     box.innerHTML = '<div class="state">This product does not exist or was removed.</div>';
     return;
   }
+
   if (!r.ok || !r.body) {
     box.innerHTML = '<div class="state">This product could not be loaded right now. Please try again in a moment.</div>';
     return;
@@ -134,9 +136,9 @@ async function initDetailPage() {
   const p = r.body;
   document.title = p.name + ' – Campus Marketplace';
 
-  // Category name is nice-to-have; fall back to nothing if it fails.
   const cats = await getJson('/api/catalog/categories');
   let catName = '';
+
   if (cats.ok && cats.body && Array.isArray(cats.body.data)) {
     const c = cats.body.data.find((x) => x.id === p.category_id);
     if (c) catName = c.name;
@@ -152,8 +154,55 @@ async function initDetailPage() {
         <dt>Available</dt><dd>${Number(p.stock)}</dd>
         <dt>Product ID</dt><dd>${Number(p.id)}</dd>
       </dl>
+
+      <button type="button" id="add-to-cart" ${p.stock <= 0 ? 'disabled' : ''}>
+        Add to Cart
+      </button>
+      <p id="cart-message" role="status"></p>
     </article>`;
+
+  document.getElementById('add-to-cart').addEventListener('click', async () => {
+    const button = document.getElementById('add-to-cart');
+    const message = document.getElementById('cart-message');
+
+    button.disabled = true;
+    message.textContent = 'Adding product...';
+
+    const response = await apiFetch('/api/cart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        product_id: Number(p.id),
+        qty: 1
+      })
+    });
+
+    if (!response) {
+      button.disabled = false;
+      message.textContent = 'Cart service is unavailable. Please try again.';
+      return;
+    }
+
+    if (response.status === 401) {
+      window.location.href = '/auth/login.html';
+      return;
+    }
+
+    if (response.ok) {
+      message.textContent = 'Product added successfully! ';
+      const link = document.createElement('a');
+      link.href = '/cart/index.html';
+      link.textContent = 'View Cart';
+      message.appendChild(link);
+    } else {
+      const result = await response.json().catch(() => ({}));
+      message.textContent = result.error || 'Could not add product to cart.';
+      button.disabled = false;
+    }
+  });
 }
+
 
 document.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('products-grid')) initListPage();

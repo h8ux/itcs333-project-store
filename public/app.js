@@ -49,10 +49,15 @@ function escapeHtml(s) {
   }[c]));
 }
 
-document.addEventListener('DOMContentLoaded', loadProducts);
+document.addEventListener('DOMContentLoaded', () => {
+  loadProducts();
+  renderAuthNav();
+});
+
 
 async function logoutUser() {
   hideBanner();
+
   const res = await apiFetch('/api/auth/logout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -61,27 +66,43 @@ async function logoutUser() {
   if (!res) return;
 
   if (res.ok) {
-    window.location.href = 'auth/login.html';
+    window.location.href = '/auth/login.html';
   }
 }
+
+
+
 
 async function renderAuthNav() {
   const nav = document.getElementById('nav');
   if (!nav) return;
 
-  const isAuthSubfolder = window.location.pathname.includes('/auth/');
-  const prefix = isAuthSubfolder ? '../' : '';
-
   const res = await apiFetch('/api/auth/me');
-  if (!res) return;
 
-  if (res.ok) {
+  let accountLinks = '';
+
+  if (res && res.ok) {
     const me = await res.json().catch(() => ({}));
-    nav.innerHTML = `
-      <a href="${prefix}index.html">Home</a>
+
+    accountLinks = `
       <span id="current-user">${escapeHtml(me.username || 'Account')}</span>
       <button type="button" id="logout-btn">Log out</button>
     `;
-    document.getElementById('logout-btn')?.addEventListener('click', logoutUser);
+  } else {
+    accountLinks = `
+      <a href="/auth/login.html">Log in</a>
+      <a href="/auth/register.html">Register</a>
+    `;
   }
+
+  nav.innerHTML = `
+    <a href="/index.html">Home</a>
+    <a href="/catalog/index.html">Catalog</a>
+    <a href="/cart/index.html">Cart</a>
+    <a href="/orders/index.html">Orders</a>
+    ${accountLinks}
+  `;
+
+  document.getElementById('logout-btn')
+    ?.addEventListener('click', logoutUser);
 }

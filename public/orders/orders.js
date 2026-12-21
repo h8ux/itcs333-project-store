@@ -1,4 +1,7 @@
 const API_URL = "/api/orders";
+function redirectToLogin() {
+    window.location.href = "/auth/login.html";
+}
 function showMessage(message, type = "info") {
     const box = document.getElementById("message");
     box.textContent = message;
@@ -101,7 +104,7 @@ async function loadOrderDetails(orderId) {
         (result.items || []).forEach(item => {
             const li = document.createElement("li");
             li.textContent =
-                `Product #${item.product_id} — Quantity: ${item.qty} — ` +
+                `Product #${item.product_id} - Quantity: ${item.qty} - ` +
                 `Unit price: $${Number(item.unit_price).toFixed(2)}`;
             list.appendChild(li);
         });
