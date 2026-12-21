@@ -3,8 +3,6 @@
 
 'use strict';
 
-// Graceful degradation: show an inline banner when a dependency endpoint errors
-// (e.g., a module returns MODULE_UNAVAILABLE / 503). Never let the page crash.
 function showBanner(message) {
   const banner = document.getElementById('error-banner');
   if (!banner) return;
@@ -17,10 +15,12 @@ function hideBanner() {
   if (banner) banner.style.display = 'none';
 }
 
-// Fetch wrapper that degrades gracefully on 503/network errors.
-async function apiFetch(path, options) {
+async function apiFetch(path, options = {}) {
   try {
-    const res = await fetch(path, options);
+    const res = await fetch(path, {
+      credentials: 'same-origin',
+      ...options,
+    });
     if (res.status === 503) {
       showBanner('A service is temporarily unavailable (503). Some features may not work.');
       return null;
@@ -49,10 +49,13 @@ function escapeHtml(s) {
   }[c]));
 }
 
-document.addEventListener('DOMContentLoaded', loadProducts);
+function getPathPrefix() {
+  return window.location.pathname.includes('/auth/') ? '../' : '';
+}
 
 async function logoutUser() {
   hideBanner();
+  const prefix = getPathPrefix();
   const res = await apiFetch('/api/auth/logout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -61,7 +64,7 @@ async function logoutUser() {
   if (!res) return;
 
   if (res.ok) {
-    window.location.href = 'auth/login.html';
+    window.location.href = `${prefix}auth/login.html`;
   }
 }
 
@@ -69,19 +72,34 @@ async function renderAuthNav() {
   const nav = document.getElementById('nav');
   if (!nav) return;
 
-  const isAuthSubfolder = window.location.pathname.includes('/auth/');
-  const prefix = isAuthSubfolder ? '../' : '';
-
+  const prefix = getPathPrefix();
   const res = await apiFetch('/api/auth/me');
   if (!res) return;
 
   if (res.ok) {
-    const me = await res.json().catch(() => ({}));
+    const body = await res.json().catch(() => ({}));
+    const me = body.data || body;
     nav.innerHTML = `
       <a href="${prefix}index.html">Home</a>
       <span id="current-user">${escapeHtml(me.username || 'Account')}</span>
       <button type="button" id="logout-btn">Log out</button>
     `;
     document.getElementById('logout-btn')?.addEventListener('click', logoutUser);
+    return;
+  }
+
+  if (res.status === 401) {
+    nav.innerHTML = `
+      <a href="${prefix}index.html">Home</a>
+      <a href="${prefix}auth/login.html">Log in</a>
+      <a href="${prefix}auth/register.html">Register</a>
+    `;
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (document.getElementById('product-list')) {
+    loadProducts();
+  }
+  renderAuthNav();
+});
